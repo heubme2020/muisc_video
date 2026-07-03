@@ -1,0 +1,75 @@
+# Python generated
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Environment
+.env
+venv/
+env/
+.venv/
+vendor/
+
+# OS
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Binary/media/data files - these are too large to store in git
+*.zip
+*.tar.gz
+*.tar
+*.bin
+*.pth
+*.pt
+*.safetensors
+*.h5
+*.pb
+*.onnx
+*.mp3
+*.wav
+*.mp4
+*.avi
+*.mov
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.pdf
+*.ipynb
+*.arrow
+*.db
+*.json
+
+# But keep these important config/json files
+!config.yaml
+!lora_config.json
+# Ignore all content in content directories, keep only .gitkeep
+models/*
+!models/.gitkeep
+checkpoints/*
+!checkpoints/.gitkeep
+checkpoints/lora/*
+!checkpoints/lora/.gitkeep
+data/*
+!data/.gitkeep
+data/favorites/*
+!data/favorites/.gitkeep
+data/negatives/*
+!data/negatives/.gitkeep
+data/positives/*
+!data/positives/.gitkeep
+data/outputs/*
+!data/outputs/.gitkeep
+data/videos/*
+!data/videos/.gitkeep
+datasets/*
+!datasets/.gitkeep
+image/*
+!image/.gitkeep
+poem/*
+!poem/.gitkeep

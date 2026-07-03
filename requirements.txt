@@ -1,0 +1,10 @@
+gradio>=4.44
+pyyaml>=6.0
+loguru>=0.7
+huggingface_hub>=0.24
+datasets>=2.20
+numpy==1.26.4
+# ACE-Step itself must be installed from source:
+#   git clone https://github.com/ace-step/ACE-Step.git vendor/ACE-Step
+#   cd ACE-Step && pip install -e .
+# torch/torchaudio should already be installed with CUDA support.

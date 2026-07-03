@@ -1,0 +1,31 @@
+# --- Paths ---
+# Where the ACE-Step repo is cloned (must contain trainer.py and the acestep package).
+ace_step_repo: "./vendor/ACE-Step"
+
+# Where ACE-Step's base model weights live.
+# Run .\download_model.ps1 to populate this directory.
+checkpoint_dir: "./models/ACE-Step-v1-3.5B"
+
+# --- Generation defaults ---
+generation:
+  infer_step: 27           # 27 is the sweet spot on 4090 (~1.7s per minute of audio)
+  guidance_scale: 15.0
+  audio_duration: 30.0     # seconds; keep short for fast feedback loops
+  dtype: "bfloat16"
+  torch_compile: false     # set true after first run for extra speedup
+  cpu_offload: false       # only enable if you hit VRAM limits
+
+# --- Feedback / training ---
+training:
+  # How many "OK" ratings must accumulate before a background LoRA run kicks off.
+  trigger_positive_count: 8
+  # How many training steps per triggered run. Keep small for fast iteration.
+  max_steps_per_run: 200
+  learning_rate: 1.0e-4
+  # Repeat count used by convert2hf_dataset.py — inflates a tiny corpus so the
+  # dataloader has enough samples per epoch. Keep proportional to positives.
+  repeat_count: 200
+  # Path to the LoRA config JSON (rank, target_modules).
+  lora_config: "./lora_config.json"
+  # Weight applied when loading the trained LoRA back into the pipeline.
+  lora_weight: 1.0
